@@ -1,937 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume: Dmytro Babarytskyi</title>
-    <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dmytro Babarytskyi · Data Scientist, ML/AI Engineering</title>
+  <meta name="description" content="Data Scientist at EPAM building an LLM-agent SDLC for data-product migration. ML researcher: five papers on language models, drone swarms and anomaly detection, and real-time object detection at NURE.">
+  <meta name="author" content="Dmytro Babarytskyi">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="canonical" href="https://dmytrobabarytskyi.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-    <link rel="stylesheet" href="style.css">
-    <!-- Some styles -->
-    <style>
-        /* Стилі тільки для hero секції та специфічні елементи */
-        .hero {
-            position: relative;
-            height: 100vh;
-            background-image: url('assets/Background.png');
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            overflow: hidden;
-        }
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://dmytrobabarytskyi.github.io/">
+  <meta property="og:site_name" content="Dmytro Babarytskyi">
+  <meta property="og:title" content="Dmytro Babarytskyi · Data Scientist, ML/AI Engineering">
+  <meta property="og:description" content="LLM agents at EPAM, real-time object detection at 184 FPS, five ML papers. Experience, publications, projects and CV.">
+  <meta property="og:image" content="https://dmytrobabarytskyi.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dmytro Babarytskyi, Data Scientist, ML/AI Engineering">
+  <meta property="profile:first_name" content="Dmytro">
+  <meta property="profile:last_name" content="Babarytskyi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dmytro Babarytskyi · Data Scientist, ML/AI Engineering">
+  <meta name="twitter:description" content="LLM agents at EPAM, real-time object detection at 184 FPS, five ML papers.">
+  <meta name="twitter:image" content="https://dmytrobabarytskyi.github.io/assets/og.png">
 
-        .hero-overlay {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 50, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dmytro Babarytskyi",
+    "jobTitle": "Data Scientist",
+    "worksFor": {"@type": "Organization", "name": "EPAM Systems"},
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": "Kharkiv National University of Radio Electronics"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Kharkiv", "addressCountry": "UA"},
+    "url": "https://dmytrobabarytskyi.github.io/",
+    "sameAs": [
+      "https://github.com/DmytroBabarytskyi",
+      "https://linkedin.com/in/dmytro-babarytskyi-547296336"
+    ]
+  }
+  </script>
 
-        .hero-content {
-            display: flex;
-            justify-content: space-between;
-            padding: 4rem;
-            width: 100%;
-            max-width: 1200px;
-        }
+  <!-- Theme before first paint: no flash -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 
-        .hero-left {
-            max-width: 55%;
-        }
-
-        .hero-left h4 {
-            font-weight: 300;
-            letter-spacing: 3px;
-            font-size: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .hero-left h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .hero-left h3 {
-            font-weight: 300;
-            font-size: 1.5rem;
-        }
-
-        .hero-right {
-            background-color: var(--accent);
-            padding: 2rem;
-            border-radius: 0;
-            text-align: center;
-            max-width: 300px;
-        }
-
-        .hero-right h2 {
-            color: white;
-        }
-
-        .hero-right p {
-            color: white;
-        }
-
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1rem;
-        }
-
-        .parallax-bg {
-            background-image: url('assets/Background.png');
-            background-size: cover;
-            background-position: center;
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 150%;
-            z-index: -1;
-            transform: translateY(0);
-            will-change: transform;
-        }
-
-        .social-links {
-            margin-top: 1rem;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .social-links img {
-            width: 24px;
-            height: 24px;
-            filter: brightness(0) invert(1);
-            transition: transform 0.3s;
-        }
-
-        .social-links img:hover {
-            transform: scale(1.2);
-        }
-
-        @media (max-width: 768px) {
-            .hero-content {
-                flex-direction: column;
-                padding: 2rem;
-                text-align: center;
-                gap: 2rem;
-            }
-
-            .hero-left, .hero-right {
-                max-width: 100%;
-            }
-
-            .hero-left h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
-
 <body>
-<!-- Loading Screen -->
-<div id="loading-screen" class="loading-screen">
-    <div class="loading-content">
-        <div class="loading-spinner"></div>
-        <h2>Loading Portfolio...</h2>
-    </div>
-</div>
+  <a class="skip" href="#main">Skip to content</a>
 
-<header id="navbar">
-    <nav class="nav">
-        <a href="#home" class="nav-logo">MyPortfolio</a>
-        <ul class="nav-links">
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#experience" class="nav-link">Education & Experience</a></li>
-            <li><a href="#skills" class="nav-link">Skills</a></li>
-            <li><a href="#interests" class="nav-link">Interests & Languages</a></li>
-            <li><a href="#projects" class="nav-link">Projects</a></li>
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="logo" aria-label="Dmytro Babarytskyi, back to top">DB</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <a class="btn btn--small" href="assets/Dmytro%20Babarytskyi.pdf" download="Dmytro Babarytskyi.pdf">CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas class="hero__canvas" id="shader" aria-hidden="true"></canvas>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="hero__tag reveal">Data Scientist · ML/AI Engineering</p>
+      <h1 class="hero__name"><span class="w">Dmytro</span><span class="w w--grad">Babarytskyi</span></h1>
+      <div class="hero__row">
+        <div>
+          <p class="hero__lead reveal">
+            Data Scientist at <strong>EPAM</strong> building an LLM-agent SDLC for data-product migration.
+            ML researcher: five papers on language models, drone swarms and anomaly detection,
+            and real-time object detection at NURE.
+          </p>
+          <div class="hero__cta reveal">
+            <a class="btn" href="assets/Dmytro%20Babarytskyi.pdf" download="Dmytro Babarytskyi.pdf">
+              Download CV<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="mailto:babaritskiydmytro@gmail.com">Get in touch</a>
+        <div class="socials">
+          <a href="https://github.com/DmytroBabarytskyi" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/dmytro-babarytskyi-547296336" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="mailto:babaritskiydmytro@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+          </a>
+            </div>
+          </div>
+        </div>
+        <ul class="hero__stats reveal" aria-label="Highlights">
+          <li><b><i data-count="184">184</i></b><span>FPS · T4 · 1080p</span></li>
+          <li><b><i data-count="10">10</i>×</b><span>faster · C++ port</span></li>
+          <li><b>0.81</b><span>AP · Tendoor</span></li>
+          <li><b><i data-count="5">5</i></b><span>ML papers</span></li>
         </ul>
-    </nav>
-</header>
-
-<section id="home" class="hero">
-    <div class="parallax-bg"></div>
-    <div class="hero-overlay">
-        <div class="hero-content">
-            <div class="hero-left">
-                <h4>HELLO, I'M</h4>
-                <h1>Dmytro Babarytskyi</h1>
-                <h3>Junior Software Developer</h3>
-            </div>
-            <div class="hero-right">
-                <img src="assets/Photo.jpg" alt="Your Photo" class="profile-img" />
-                <h2>Dmytro Babarytskyi</h2>
-                <p>BS in Computer Science<br>Kharkiv, Ukraine</p>
-
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/dmytro-babarytskyi-547296336" target="_blank">
-                        <img src="assets/linkedin.svg" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/DmytroBabarytskyi" target="_blank">
-                        <img src="assets/github.svg" alt="GitHub">
-                    </a>
-                    <a href="#"><img src="assets/twitter.svg" alt="Twitter"></a>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
-</section>
+  </section>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="track"><span>LLM agents</span><span>Spec-driven development</span><span>Real-time object detection</span><span>TensorRT · ONNX</span><span>RAG</span><span>LLM-as-a-judge</span><span>Anomaly detection</span><span>Language models</span><span>LLM agents</span><span>Spec-driven development</span><span>Real-time object detection</span><span>TensorRT · ONNX</span><span>RAG</span><span>LLM-as-a-judge</span><span>Anomaly detection</span><span>Language models</span></div>
+  </div>
 
-
-<main>
-    <section id="about" data-aos="fade-up" class="section-about staggered-section">
-        <div class="about-content">
-            <div class="about-info-block">
-                <div class="section-header">
-                    <span class="icon-placeholder">👤</span>
-                    <h2>About</h2>
-                </div>
-                <p>
-                    I'm a junior software developer and Computer Science student at NURE. I have hands-on experience with Java, C#, C++, Python, JavaScript, and TypeScript. Passionate about building clean solutions in Spring, React, and Unity.
-                </p>
-                <ul class="about-facts">
-                    <li><span class="fact-icon">🎯</span> Focus: Web & Game Development</li>
-                    <li><span class="fact-icon">🌍</span> Location: Kharkiv, Ukraine</li>
-                    <li><span class="fact-icon">💬</span> Languages: Ukrainian (Native), English (Full professional), French (Limited)</li>
-                </ul>
-
-                <a class="btn" href="assets/CV.pdf" download target="_blank">Download CV</a>
-            </div>
+  <main id="main">
+    <!-- JOURNEY: pinned scroll story -->
+    <section class="story" id="journey" style="--n:6">
+      <div class="story__pin">
+        <div class="wrap story__grid">
+          <div class="story__left">
+            <span class="section__num">00 · Journey</span>
+            <h2>From first lecture<br>to <span class="grad">LLM agents</span></h2>
+            <div class="years" id="years"><span class="years__fill" aria-hidden="true"></span></div>
+            <span class="scroll-hint"><i></i>Keep scrolling</span>
+          </div>
+          <div class="stage" id="stage">
+            <article class="slide"><span class="cnt">01 / 06</span><div class="y">2023</div><h3>Two degrees at once</h3><p>Started a BSc in Computer Science at NURE and, in parallel, a Bachelor of Laws at Yaroslav Mudryi National Law University. Since then: GPA 95.65/100, top 3 of the faculty, ranked 1st twice.</p></article>
+            <article class="slide"><span class="cnt">02 / 06</span><div class="y">01·26</div><h3>EPAM Data Science Program</h3><p>Three months of the EPAM Data Science Program, January to March 2026.</p></article>
+            <article class="slide"><span class="cnt">03 / 06</span><div class="y">04·26</div><h3>Data Scientist at EPAM</h3><p>Engineering an AI-driven SDLC where LLM agents migrate data products between platforms. A deterministic pre-pass resolves most objects without LLM calls, cutting cost and runtime.</p></article>
+            <article class="slide"><span class="cnt">04 / 06</span><div class="y">10·26</div><h3>Real-time computer vision</h3><p>Research assistant at NURE: a fine-tuned RF-DETR detector with TensorRT running at 184 FPS on a Tesla T4 at 1080p, plus a tracker and a C++ port that made the pipeline about 10x faster.</p></article>
+            <article class="slide"><span class="cnt">05 / 06</span><div class="y">11·26</div><h3>Five papers on arXiv</h3><p>Language models, drone-mesh interception, procurement anomaly detection and LLM token optimization. One accepted, one to appear in CEUR, one under review. President of Ukraine Academic Scholarship 2026–2027.</p></article>
+            <article class="slide"><span class="cnt">06 / 06</span><div class="y">2027</div><h3>Next</h3><p>BSc in Computer Science expected in June 2027, then an MSc in Computer Science at NURE from September 2027 (planned).</p></article>
+          </div>
         </div>
+      </div>
     </section>
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num">01</span>
+          <h2>Experience</h2>
+        </header>
 
-    <section id="experience" data-aos="fade-up" class="section-experience staggered-section">
-        <div class="section-header">
-            <span class="icon-placeholder">🎓</span>
-            <h2>Education & Experience</h2>
-        </div>
         <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3>BS in Computer Science</h3>
-                    <span>Kharkiv National University of Radio Electronics, 2023–2027</span>
-                    <p>Group leader. GPA: 95.65. Top 3 in scholarship rating. Courses: Algorithms, Databases, System Modeling etc.</p>
-                </div>
+          <article class="job reveal">
+            <div class="job__meta">
+              <span class="date">04/2026 — Present</span>
+              <span class="job__place">Kharkiv, Ukraine</span>
             </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3>Bachelor of Laws</h3>
-                    <span>Yaroslav Mudryi National Law University, 2023–2027</span>
-                    <p>Studying law in parallel with IT education.</p>
-                </div>
+            <div class="card">
+              <h3>Junior Data Scientist <span class="at">@ EPAM Systems</span></h3>
+              <p class="job__team">AI-driven data modernization</p>
+              <ul class="bullets">
+                <li>Own the engineering of an AI-driven SDLC that migrates data products between platforms: LLM agents plan the migration, groom and implement tasks, track progress and report, sync with Jira/Azure DevOps and Git, and run automated QA up to end-to-end deployment; built as a lean orchestrator with stage-specific sub-flows.</li>
+                <li>Designed a deterministic dependency-graph pre-pass (proof of concept) that resolves <mark>most objects without LLM calls</mark>, reducing LLM run cost, token usage and runtime.</li>
+                <li>Hardened the container image and CI security scanning, eliminating all reported vulnerabilities (critical to low).</li>
+              </ul>
+              <div class="term" data-term aria-hidden="true">
+                <div class="term__bar"><i></i><i></i><i></i><span>migration-sdlc · orchestrator</span></div>
+                <div class="term__log"></div>
+              </div>
+              <p class="term__note">Illustrative replay of the pipeline; not real project data.</p>
+              <div class="tags"><span>LLM agents</span><span>Spec-driven development</span><span>Jira / Azure DevOps</span><span>CI/CD</span></div>
             </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3>Student Senate Member</h3>
-                    <span>NURE, 2023–Present</span>
-                    <p>Engaged in decision-making, organizing events, and representing student interests.</p>
-                </div>
-            </div>
+          </article>
 
+          <article class="job reveal">
+            <div class="job__meta">
+              <span class="date">10/2026 — Present</span>
+              <span class="job__place">Kharkiv, Ukraine</span>
+            </div>
+            <div class="card">
+              <div class="feed" data-feed aria-hidden="true">
+                <canvas></canvas>
+                <span class="osd tl"><span class="rec">live</span> cam 01 · 1080p</span>
+                <span class="osd tr">RF-DETR · TensorRT · T4</span>
+                <span class="osd bl">frame <b data-frame>000000</b> · detector every 3rd frame</span>
+                <span class="osd br"><b>184</b> FPS · 0% dropped</span>
+              </div>
+              <h3>Research Assistant <span class="at">@ Computer Vision Research, NURE</span></h3>
+              <p class="job__team">Volunteer · neural networks for object detection</p>
+              <ul class="bullets">
+                <li>Fine-tuned RF-DETR on a proprietary dataset as the large-object detector of a 4-person team's real-time optical detection system (C++/Python, Linux). ONNX Runtime/TensorRT with IPC and multi-threaded pipelines: <mark>184 FPS</mark> on a Tesla T4 at 1080p (about 5&nbsp;ms per frame), <mark>0% dropped frames</mark> on a 130 FPS camera.</li>
+                <li>Added a box tracker that holds targets between detections, so the network runs only on every 3rd frame; porting detection and tracking from Python to C++ made the pipeline about <mark>10x faster</mark>.</li>
+              </ul>
+              <div class="tags"><span>RF-DETR</span><span>TensorRT</span><span>ONNX Runtime</span><span>C++</span><span>Multi-threading</span></div>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="skills" data-aos="fade-up" class="section-skills staggered-section">
-        <div class="section-header">
-            <span class="icon-placeholder">🛠️</span>
-            <h2>Skills</h2>
-        </div>
-        <div class="skills-list-animated">
-            <div class="skill-bar">
-                <span>SQL & NoSQL Databases</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 95%;">
-                        <div class="progress" data-percent="95"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>Java / Spring Boot</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 90%;">
-                        <div class="progress" data-percent="90"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>Python</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 87%;">
-                        <div class="progress" data-percent="87"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>Git</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 85%;">
-                        <div class="progress" data-percent="85"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>TypeScript / React</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 83%;">
-                        <div class="progress" data-percent="83"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>C# / Unity</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 80%;">
-                        <div class="progress" data-percent="80"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="skill-bar">
-                <span>C++</span>
-                <div class="skill-info">
-                    <div class="bar" style="width: 75%;">
-                        <div class="progress" data-percent="75"></div>
-                        <span class="skill-percent">0%</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num">02</span>
+          <h2>Publications</h2>
+          <p class="section__sub">Language models, drone swarms and anomaly detection · 9 citations</p>
+        </header>
+
+        <ol class="pubs">
+          <li class="card pub reveal">
+            <span class="badge">Preprint · 2026</span>
+            <h3><a href="https://arxiv.org/abs/2611.41551" target="_blank" rel="noopener">Explainable Detection of Anomalous Unit Prices in Public Procurement: Robust Screening and Learned Ranking on Annotated Verdicts</a></h3>
+            <p class="pub__authors"><b>D. Babarytskyi</b>, T. Bilova, O. Babarytskyi</p>
+            <a class="pub__link" href="https://arxiv.org/abs/2611.41551" target="_blank" rel="noopener">arXiv:2611.41551 ↗</a>
+          </li>
+          <li class="card pub reveal">
+            <span class="badge badge--ok">CITI-2026 · to appear in CEUR Workshop Proceedings</span>
+            <h3><a href="https://arxiv.org/abs/2611.34016" target="_blank" rel="noopener">Evaluating Ukrainian Grammatical Competence in Language Models: Probability Versus Prompting</a></h3>
+            <p class="pub__authors"><b>D. Babarytskyi</b>, O. Babarytskyi, V. Savanevych</p>
+            <a class="pub__link" href="https://arxiv.org/abs/2611.34016" target="_blank" rel="noopener">arXiv:2611.34016 ↗</a>
+          </li>
+          <li class="card pub reveal">
+            <span class="badge badge--ok">Accepted · no. 3/2027</span>
+            <h3><a href="https://arxiv.org/abs/2610.39854" target="_blank" rel="noopener">Attention, Dynamic Wave and Hybrid Sequence Mixers in Language Models</a></h3>
+            <p class="pub__authors"><b>D. Babarytskyi</b>, O. Babarytskyi · <i>Radio Electronics, Computer Science, Control</i></p>
+            <a class="pub__link" href="https://arxiv.org/abs/2610.39854" target="_blank" rel="noopener">arXiv:2610.39854 ↗</a>
+          </li>
+          <li class="card pub reveal">
+            <span class="badge badge--wait">Under review · Results in Engineering</span>
+            <h3><a href="https://arxiv.org/abs/2610.20823" target="_blank" rel="noopener">Feasibility Ceilings Before Learning: Sizing and Timing Bounds for Drone-Mesh Interception</a></h3>
+            <p class="pub__authors"><b>D. Babarytskyi</b></p>
+            <a class="pub__link" href="https://arxiv.org/abs/2610.20823" target="_blank" rel="noopener">arXiv:2610.20823 ↗</a>
+          </li>
+          <li class="card pub reveal">
+            <span class="badge">Preprint · 2026</span>
+            <h3><a href="https://arxiv.org/abs/2605.28557" target="_blank" rel="noopener">Token Optimization Strategies for LLM-Based Oracle-to-PostgreSQL Migration</a></h3>
+            <p class="pub__authors">O. Grynets, <b>D. Babarytskyi</b>, V. Lyashkevych</p>
+            <a class="pub__link" href="https://arxiv.org/abs/2605.28557" target="_blank" rel="noopener">arXiv:2605.28557 ↗</a>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="interests" data-aos="fade-up" class="section-interests staggered-section">
-        <div class="section-header">
-            <span class="icon-placeholder">🌱</span>
-            <h2>Interests & Languages</h2>
-        </div>
-        <div class="interest-grid">
-            <div class="languages-section">
-                <h3>Languages</h3>
-                <div class="language-bar">
-                    <span>Ukrainian (Native)</span>
-                    <div class="bar"><div style="width: 100%"></div></div>
-                </div>
-                <div class="language-bar">
-                    <span>English (Full Professional)</span>
-                    <div class="bar"><div style="width: 90%"></div></div>
-                </div>
-                <div class="language-bar">
-                    <span>French (Limited)</span>
-                    <div class="bar"><div style="width: 40%"></div></div>
-                </div>
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num">03</span>
+          <h2>Projects</h2>
+        </header>
+
+        <div class="projects">
+          <article class="card project reveal">
+            <div class="project__visual project__visual--shot">
+              <img src="assets/work/tendoor.webp" width="1400" height="692" loading="lazy" alt="Tendoor analysis screen: analysed items, high-risk count, comparable product groups and a price-versus-volume chart with anomalies marked">
             </div>
-            <div class="interests-section">
-                <h3>Interests & Hobbies</h3>
-                <div class="interests-tags">
-                    <div class="interest-tag">Reading</div>
-                    <div class="interest-tag">Sport</div>
-                    <div class="interest-tag">Chess</div>
-                    <div class="interest-tag">Playing guitar</div>
-                    <div class="interest-tag">Traveling</div>
-                    <div class="interest-tag">Hiking</div>
-                    <div class="interest-tag">Learning languages</div>
-                    <div class="interest-tag">Game Design</div>
-                </div>
+            <div class="project__body">
+              <h3>Tendoor</h3>
+              <p>Explainable price-anomaly detection for Ukrainian public procurement (16,103 Prozorro items). Multilingual E5 embeddings and HDBSCAN split items by description semantics; robust statistics and LOF screen each group; a monotone LightGBM ranker with SHAP explanations raised average precision from <mark>0.51 to 0.81</mark>.</p>
+              <div class="tags"><span>E5 embeddings</span><span>HDBSCAN</span><span>LOF</span><span>LightGBM</span><span>SHAP</span><span>FastAPI</span><span>React</span></div>
+              <a class="link-arrow" href="https://github.com/DmytroBabarytskyi/tendoor" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
             </div>
+          </article>
+
+          <article class="card project reveal">
+            <div class="project__visual project__visual--shot project__visual--center">
+              <img src="assets/work/borsch-recipes.webp" width="1168" height="781" loading="lazy" alt="Borsch AI: recipe cards suggested from the ingredients found in a fridge photo">
+            </div>
+            <div class="project__body">
+              <h3>Borsch AI <span class="role">Team lead of 6 · ML lead</span></h3>
+              <p>Suggests recipes from a fridge photo that use as many ingredients at hand as possible. Trained a custom YOLO detector for <mark>68 ingredient classes</mark> as the fast path with a VLM fallback for uncertain items (<mark>F1 0.88</mark> on test frames); built the recommender and chatbot; deployed on AWS.</p>
+              <div class="tags"><span>YOLO</span><span>VLM</span><span>Recommender</span><span>Chatbot</span><span>AWS</span></div>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="projects" data-aos="fade-up" class="section-projects staggered-section">
-        <div class="section-header">
-            <span class="icon-placeholder">💡</span>
-            <h2>Projects</h2>
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num">04</span>
+          <h2>Education &amp; Awards</h2>
+        </header>
+
+        <div class="edu">
+          <div class="edu__list">
+            <article class="card edu__item reveal">
+              <div class="edu__row"><h3>Kharkiv National University of Radio Electronics (NURE)</h3><span class="date">09/2023 — 06/2027 (expected)</span></div>
+              <p>BSc in Computer Science</p>
+              <p class="edu__note">GPA <b>95.65/100</b> · top 3 of the faculty, ranked 1st twice</p>
+            </article>
+            <article class="card edu__item reveal">
+              <div class="edu__row"><h3>NURE</h3><span class="date">from 09/2027 (planned)</span></div>
+              <p>MSc in Computer Science</p>
+            </article>
+            <article class="card edu__item reveal">
+              <div class="edu__row"><h3>Yaroslav Mudryi National Law University</h3><span class="date">09/2023 — 06/2027 (expected)</span></div>
+              <p>Bachelor of Laws (parallel degree)</p>
+            </article>
+          </div>
+
+          <aside class="card awards reveal">
+            <h3>Certificates &amp; Awards</h3>
+            <ul>
+              <li><b>President of Ukraine Academic Scholarship</b><span>2026–2027</span></li>
+              <li><b>Claude Certified Architect — Foundations</b><span>Anthropic</span></li>
+              <li><b>Google ADK</b><span>EPAM–Google partner program</span></li>
+              <li><b>EPAM Data Science Program</b><span>01–03/2026</span></li>
+            </ul>
+            <p class="langs"><span>Ukrainian · native</span><span>English · C1</span></p>
+          </aside>
         </div>
-
-        <div class="project-filters" id="project-filters"></div>
-
-        <div class="projects-grid">
-            <div class="project-card" data-category="python airflow docker postgresql">
-                <img src="assets/Projects/Currency1.png" alt="Currency ETL" class="project-image">
-                <h3>Currency ETL Pipeline</h3>
-                <p>Data pipeline for collecting and analyzing exchange rates (NBU API, Airflow, PostgreSQL, Docker, Telegram Bot).</p>
-                <div class="project-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Airflow</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">Telegram API</span>
-                </div>
-                <button class="btn project-details-btn" data-project="Currency">View Details</button>
-            </div>
-
-            <div class="project-card" data-category="nextjs react typescript mongodb">
-                <img src="assets/Projects/Landmarks1.png" alt="Landmarks" class="project-image">
-                <h3>Landmarks</h3>
-                <p>Web app where users can save personal places on a map with photos & notes. Future ML recommendations with scikit-learn.</p>
-                <div class="project-tags">
-                    <span class="tag">Next.js</span>
-                    <span class="tag">React</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">MongoDB</span>
-                </div>
-                <button class="btn project-details-btn" data-project="Landmarks">View Details</button>
-            </div>
-
-            <div class="project-card" data-category="spring react">
-                <img src="assets/Projects/AidFlow1.png" alt="AidFlow" class="project-image">
-                <h3>AidFlow</h3>
-                <p>Cross-platform system for charity assistance (Spring Boot + React + PostgreSQL).</p>
-                <div class="project-tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">React</span></div>
-                <button class="btn project-details-btn" data-project="AidFlow">View Details</button>
-            </div>
-
-            <div class="project-card" data-category="csharp">
-                <img src="assets/Projects/BattleFleet1.png" alt="BattleFleet" class="project-image">
-                <h3>BattleFleet</h3>
-                <p>Animated Battleship game (C#, UWP, MySQL). Save/load & statistics.</p>
-                <div class="project-tags"><span class="tag">C#</span><span class="tag">UWP</span><span class="tag">MySQL</span></div>
-                <button class="btn project-details-btn" data-project="BattleFleet">View Details</button>
-            </div>
-
-            <div class="project-card" data-category="spring">
-                <img src="assets/Projects/SWManager1.png" alt="SWManager" class="project-image">
-                <h3>SWManager</h3>
-                <p>Scientific work manager — Java Spring web app for document handling.</p>
-                <div class="project-tags"><span class="tag">Spring</span><span class="tag">Java</span><span class="tag">HTML</span></div>
-                <button class="btn project-details-btn" data-project="SWManager">View Details</button>
-            </div>
-
-            <div class="project-card" data-category="unity csharp">
-                <img src="assets/Projects/Echoes1.png" alt="Echoes of Sorcery" class="project-image">
-                <h3>Echoes of Sorcery</h3>
-                <p>Indie multiplayer fantasy game (Unity + SteamAPI). Devlog on YouTube.</p>
-                <div class="project-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">SteamAPI</span></div>
-                <button class="btn project-details-btn" data-project="Echoes">View Details</button>
-            </div>
-
-        </div>
+      </div>
     </section>
 
-<!-- Project Modal -->
-<div id="project-modal" class="modal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <div class="modal-body">
-            <div class="modal-media">
-                <img id="modal-image" src="" alt="Project Screenshot" class="modal-project-image">
-                <video id="modal-video" controls class="modal-project-video" style="display: none;">
-                    <source src="" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-            <h2 id="modal-title"></h2>
-            <div class="modal-tags"></div>
-            <p id="modal-description"></p>
-            <div class="modal-features">
-                <h3>Key Features:</h3>
-                <ul id="modal-features-list"></ul>
-            </div>
-            <div class="modal-links">
-                <a href="#" class="btn" id="modal-github" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="#" class="btn" id="modal-demo">Live Demo</a>
-            </div>
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <span class="section__num">05</span>
+          <h2>Skills</h2>
+        </header>
+
+        <div class="skills">
+          <div class="card skill reveal">
+            <h3>AI engineering</h3>
+            <div class="tags"><span>LLM agents</span><span>LangGraph / LangChain</span><span>RAG</span><span>FAISS · Chroma · Qdrant</span><span>OpenAI API</span><span>vLLM</span><span>Ollama</span><span>Claude Code skills / subagents / hooks</span><span>MCP</span><span>Spec-driven development</span><span>LLM-as-a-judge</span><span>LLM evaluation</span></div>
+          </div>
+          <div class="card skill reveal">
+            <h3>Machine learning</h3>
+            <div class="tags"><span>NLP</span><span>Computer vision</span><span>Transformers</span><span>A/B testing &amp; statistics</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost / LightGBM</span><span>Hugging Face</span><span>LoRA</span><span>OpenCV</span><span>ONNX</span><span>TensorRT</span></div>
+          </div>
+          <div class="card skill reveal">
+            <h3>Data &amp; MLOps</h3>
+            <div class="tags"><span>Pandas / NumPy</span><span>Airflow</span><span>Kafka</span><span>Spark</span><span>Databricks</span><span>MLflow</span><span>Weights &amp; Biases</span><span>Grafana</span><span>CI/CD</span></div>
+          </div>
+          <div class="card skill reveal">
+            <h3>Engineering</h3>
+            <div class="tags"><span>Python</span><span>C++</span><span>SQL</span><span>TypeScript</span><span>Java</span><span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Docker</span><span>Linux</span><span>Git</span><span>AWS</span><span>Google Cloud</span></div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="cta-box reveal"><div class="contact__card">
+          <h2>Let's talk <span class="grad">ML &amp; AI.</span></h2>
+          <p>Research collaboration, LLM agents, computer vision: write to me.</p>
+          <div class="hero__cta">
+            <a class="btn" href="mailto:babaritskiydmytro@gmail.com">babaritskiydmytro@gmail.com</a>
+            <a class="btn btn--ghost" href="assets/Dmytro%20Babarytskyi.pdf" download="Dmytro Babarytskyi.pdf">Download CV</a>
+          </div>
+          <div class="contact__links">
+            <a href="https://github.com/DmytroBabarytskyi" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://linkedin.com/in/dmytro-babarytskyi-547296336" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="giant" id="giant" aria-hidden="true"><span>Dmytro</span><span>Babarytskyi</span></div>
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> Dmytro Babarytskyi</span>
+      <a href="#top">Back to top ↑</a>
     </div>
-</div>
+  </footer>
 
-<footer class="footer" data-aos="fade-up" data-aos-offset="5">
-    <div class="footer-divider"></div>
-    <div class="footer-content">
-        <div class="footer-social">
-            <a href="https://www.linkedin.com/in/dmytro-babarytskyi-547296336" class="footer-icon"><img src="assets/linkedin.svg" alt="LinkedIn"></a>
-            <a href="https://github.com/DmytroBabarytskyi" class="footer-icon"><img src="assets/github.svg" alt="GitHub"></a>
-            <a href="#" class="footer-icon"><img src="assets/twitter.svg" alt="Twitter"></a>
-        </div>
-        <div class="footer-info">
-            <span>© 2025 Dmytro Babarytskyi</span> | <span>Kharkiv, Ukraine</span>
-        </div>
-    </div>
-</footer>
-
-<button id="back-to-top" class="back-to-top">↑</button>
-
-
-<script>
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    const observer = new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                const id = entry.target.getAttribute("id");
-                const link = document.querySelector(`a[href="#${id}"]`);
-                if (entry.isIntersecting) {
-                    navLinks.forEach(el => el.classList.remove("active"));
-                    link.classList.add("active");
-                }
-            });
-        },
-        {
-            threshold: 0.6
-        }
-    );
-
-    document.querySelectorAll("section[id]").forEach(section => {
-        observer.observe(section);
-    });
-</script>
-<script>
-    const navbar = document.getElementById('navbar');
-    let scrollTimeout;
-    let showTimeout;
-    let lastScroll = window.pageYOffset;
-
-    const showNavbar = () => {
-        navbar.style.top = '0';
-    };
-
-    const hideNavbar = () => {
-        // Якщо користувач не у верхній частині сайту
-        if (window.pageYOffset > 100) {
-            navbar.style.top = '-100px';
-        }
-    };
-
-    window.addEventListener('scroll', () => {
-        const currentScrollTop = window.pageYOffset;
-
-        clearTimeout(scrollTimeout);
-        clearTimeout(showTimeout);
-
-        // Якщо скрол вниз — готуємо приховати
-        if (currentScrollTop > lastScroll) {
-            scrollTimeout = setTimeout(hideNavbar, 1500); // сховатись через 1.5с
-        }
-
-        // Якщо скрол вгору — з'явитись через 200мс, не одразу
-        else if (currentScrollTop < lastScroll) {
-            showTimeout = setTimeout(showNavbar, 200);
-        }
-
-        // Якщо на самому верху — завжди показувати
-        if (currentScrollTop <= 100) {
-            showNavbar();
-        }
-
-        lastScroll = currentScrollTop;
-    });
-</script>
-
-<script>
-    const parallaxBg = document.querySelector('.parallax-bg');
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        parallaxBg.style.transform = `translateY(${scrolled * 0.4}px)`;
-    });
-</script>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>
-    AOS.init({
-        duration: 500,
-        offset: 80,
-        easing: 'ease-out-cubic',
-        delay: 0,
-        once: true
-    });
-</script>
-<script>
-    // Back to top functionality
-    const backToTopBtn = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
-    });
-
-    backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-
-    // Animated skill counters
-    function animateSkillCounters() {
-        const skillBars = document.querySelectorAll('.skill-bar');
-
-        skillBars.forEach(bar => {
-            const progress = bar.querySelector('.progress');
-            const percentSpan = bar.querySelector('.skill-percent');
-            const percent = parseInt(progress.getAttribute('data-percent')) || 0;
-
-            progress.style.width = '0%';
-            percentSpan.textContent = '0%';
-
-            let currentPercent = 0;
-            const increment = percent / 50;
-
-            const timer = setInterval(() => {
-                currentPercent += increment;
-                if (currentPercent >= percent) {
-                    currentPercent = percent;
-                    clearInterval(timer);
-                }
-
-                const rounded = Math.round(currentPercent);
-                progress.style.width = rounded + '%';
-                percentSpan.textContent = rounded + '%';
-                percentSpan.style.left = `calc(${rounded}% + 6px)`; // ← ОНОВЛЕНО
-            }, 30);
-        });
-    }
-
-    // Trigger animation when skills section is visible
-    const skillsSection = document.getElementById('skills');
-    const skillsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateSkillCounters();
-                skillsObserver.unobserve(entry.target);
-            }
-        });
-    });
-
-    skillsObserver.observe(skillsSection);
-</script>
-
-<script>
-    // Loading screen
-    window.addEventListener('load', () => {
-        const loadingScreen = document.getElementById('loading-screen');
-        setTimeout(() => {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }, 1000);
-    });
-    
-    // Smooth scroll with easing
-    document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-</script>
-
-<script>
-    // Project filtering
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-filter');
-            
-            // Update active button
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            
-            // Filter projects
-            projectCards.forEach(card => {
-                const categories = card.getAttribute('data-category');
-                if (filter === 'all' || categories.includes(filter)) {
-                    card.style.removeProperty('display');
-                    card.style.animation = 'fadeIn 0.5s ease';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    });
-    
-    // Modal functionality
-    const modal = document.getElementById('project-modal');
-    const closeBtn = document.querySelector('.close');
-    const projectDetailsBtns = document.querySelectorAll('.project-details-btn');
-
-    const projectData = {
-        'Currency': {
-            title: 'Currency ETL Pipeline',
-            description: 'A data pipeline for collecting, storing, and analyzing exchange rates from the National Bank of Ukraine API. Includes forecasting and automated reporting with delivery via Telegram bot.',
-            tags: ['Python', 'Airflow', 'PostgreSQL', 'Docker', 'Telegram Bot API'],
-            features: [
-                'ETL pipeline (Extract, Transform, Load) with Airflow DAGs',
-                'Data stored in PostgreSQL and exported as CSV/JSON/TXT',
-                'Automated charts and 7-day moving average forecast',
-                'Deployed with Docker Compose (Airflow + Postgres + PgAdmin)',
-                'Telegram bot integration for daily reports & charts'
-            ],
-            github: 'https://github.com/DmytroBabarytskyi/Currency-ETL',
-            demo: '#',
-            image: 'assets/Projects/Currency2.png',
-            video: null
-        },
-        'Landmarks': {
-            title: 'Personal Landmarks',
-            description: 'A full-stack web app where users can mark personal landmarks on an interactive map, add descriptions & photos, and view them later. Planned ML integration (scikit-learn) to recommend new places based on user history.',
-            tags: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Python'],
-            features: [
-                'Interactive map with custom user markers',
-                'Save and edit landmarks with photos & descriptions',
-                'MongoDB NoSQL database for user data and landmarks',
-                'ML recommendation system (scikit-learn, Python)',
-                'Responsive Next.js + React frontend'
-            ],
-            github: '#',
-            demo: '#',
-            image: 'assets/Projects/Landmarks2.png',
-            video: null
-        },
-        'AidFlow': {
-            title: 'AidFlow',
-            description: 'A cross-platform app that connects donors and aid seekers for targeted charity assistance. Built with Java Spring Boot and React.',
-            tags: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'TypeScript'],
-            features: [
-                'Designed full system architecture and DB schema',
-                'Implemented REST API and responsive frontend',
-                'User registration and donation management',
-                'Use Case, Class, Sequence, Activity diagrams',
-                'IDEF0 and IDEF1X project planning'
-            ],
-            github: 'https://github.com/DmytroBabarytskyi/AidFlow',
-            demo: '#',
-            image: 'assets/Projects/AidFlow2.png',
-            video: null
-        },
-        'BattleFleet': {
-            title: 'BattleFleet',
-            description: 'A full-featured animated Battleship game using C# and UWP with player stats and MySQL integration.',
-            tags: ['C#', 'UWP', 'MySQL', 'GameDev'],
-            features: [
-                'Custom animated UI and hand-drawn visuals',
-                'Save/load game with binary serialization',
-                'Multiplayer-ready architecture',
-                'Player statistics stored in MySQL',
-                'Turn-based logic with polished UX'
-            ],
-            github: 'https://github.com/DmytroBabarytskyi/BattleFleet',
-            demo: '#',
-            image: 'assets/Projects/BattleFleet.png',
-            video: null,
-        },
-        'SWManager': {
-            title: 'SWManager',
-            description: 'A web application for managing and storing scientific works. Built using Java Spring and a custom frontend.',
-            tags: ['Java', 'Spring', 'HTML', 'CSS', 'JavaScript'],
-            features: [
-                'Document upload and classification system',
-                'Search and filter by title, author, or keyword',
-                'Role-based access control',
-                'Clean and minimalistic interface',
-                'Responsive layout and secure storage'
-            ],
-            github: 'https://github.com/DmytroBabarytskyi/SWManager',
-            demo: '#',
-            image: 'assets/Projects/SWManager2.png',
-            video: null
-        },
-        'Echoes': {
-            title: 'Echoes of Sorcery',
-            description: 'An indie multiplayer fantasy game developed in Unity where players act as sorcerers-for-hire. Features cooperative missions, character progression, and devlog documentation.',
-            tags: ['Unity', 'C#', 'SteamAPI', 'Multiplayer'],
-            features: [
-                'Multiplayer implemented using SteamAPI',
-                'Fantasy setting with cooperative gameplay',
-                'Devlog series covering design and development',
-                'Mission-based progression system',
-                'Real-time interaction and physics-based items'
-            ],
-            github: '#',
-            demo: '#',
-            image: 'assets/Projects/Echoes2.png',
-            video: null
-        }
-    };
-
-    projectDetailsBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const projectId = btn.getAttribute('data-project');
-            const project = projectData[projectId];
-            
-            if (project) {
-                document.getElementById('modal-title').textContent = project.title;
-                document.getElementById('modal-description').textContent = project.description;
-                
-                // Встановлюємо медіа контент
-                const modalImage = document.getElementById('modal-image');
-                const modalVideo = document.getElementById('modal-video');
-                
-                if (project.video) {
-                    modalImage.style.display = 'none';
-                    modalVideo.style.display = 'block';
-                    modalVideo.querySelector('source').src = project.video;
-                    modalVideo.load();
-                } else {
-                    modalImage.style.display = 'block';
-                    modalVideo.style.display = 'none';
-                    modalImage.src = project.image;
-                }
-                
-                const modalTags = document.querySelector('.modal-tags');
-                modalTags.innerHTML = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
-
-                const featuresContainer = document.getElementById('modal-features-list'); // наприклад, <ul id="modal-features">
-                featuresContainer.innerHTML = ''; // Очистити попередній вміст
-
-                project.features.forEach(feature => {
-                    const li = document.createElement('li');
-                    li.textContent = feature;
-                    featuresContainer.appendChild(li);
-                });
-
-
-                document.getElementById('modal-github').href = project.github;
-                document.getElementById('modal-demo').href = project.demo;
-
-                // GitHub & Live Demo кнопки
-                const githubBtn = document.getElementById('modal-github');
-                const demoBtn   = document.getElementById('modal-demo');
-
-                // GitHub кнопка
-                if (project.github && project.github.trim() !== '' && project.github !== '#') {
-                    githubBtn.href = project.github;
-                    githubBtn.style.display = 'inline-block';
-                    githubBtn.setAttribute('target', '_blank'); // ← надійно
-                } else {
-                    githubBtn.style.display = 'none';
-                }
-
-
-                // Demo кнопка
-                if (project.demo && project.demo.trim() !== '' && project.demo !== '#') {
-                    demoBtn.href = project.demo;
-                    demoBtn.style.display = 'inline-block';
-                } else {
-                    demoBtn.style.display = 'none';
-                }
-
-                modal.style.display = 'block';
-                document.body.style.overflow = 'hidden';
-            }
-        });
-    });
-
-    closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-    });
-    
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    });
-</script>
-
-<script>
-    function generateFilterButtons() {
-        const projectCards = document.querySelectorAll('.project-card');
-        const filterContainer = document.getElementById('project-filters');
-        const categories = new Set();
-
-        projectCards.forEach(card => {
-            const data = card.getAttribute('data-category');
-            if (data) {
-                data.split(' ').forEach(cat => categories.add(cat.toLowerCase()));
-            }
-        });
-
-        // "All" кнопка
-        filterContainer.innerHTML = `<button class="filter-btn active" data-filter="all">All</button>`;
-
-        // Решта категорій
-        [...categories].sort().forEach(cat => {
-            const btn = document.createElement('button');
-            btn.className = 'filter-btn';
-            btn.setAttribute('data-filter', cat);
-            btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-            filterContainer.appendChild(btn);
-        });
-
-        attachFilterListeners();
-    }
-
-    function attachFilterListeners() {
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.getAttribute('data-filter');
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                projectCards.forEach(card => {
-                    const categories = card.getAttribute('data-category') || '';
-                    if (filter === 'all' || categories.includes(filter)) {
-                        card.style.removeProperty('display'); // ✅ Повертає `display: flex` з CSS
-                        card.style.animation = 'fadeIn 0.5s ease';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-    }
-
-    // ✅ ВИКЛИК функції після завантаження DOM
-    window.addEventListener('DOMContentLoaded', () => {
-        generateFilterButtons();
-    });
-</script>
-
-<script>
-    // Staggered reveal for all main sections
-    document.querySelectorAll('.staggered-section').forEach(section => {
-        section.classList.add('pre-stagger'); // новий клас, що приховує одразу
-    });
-
-    const staggeredObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove('pre-stagger');
-                entry.target.classList.add('staggered-animate');
-                staggeredObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.staggered-section').forEach(section => {
-        staggeredObserver.observe(section);
-    });
-</script>
-</main>
+  <script src="script.js?v=7" defer></script>
 </body>
-
 </html>
